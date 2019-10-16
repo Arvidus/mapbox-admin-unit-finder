@@ -3,6 +3,7 @@ import ReactMapboxGl, {Layer, Popup, Feature} from "react-mapbox-gl";
 import {connect} from 'react-redux';
 import {getGeoData} from "../../actions/actionIndex";
 
+import './MapBoxViewStyle.css'
 
 const MapBoxView = ({getGeoData, coordinates}) => {
 
@@ -19,7 +20,7 @@ const MapBoxView = ({getGeoData, coordinates}) => {
     };
 
     return (
-        <div>
+        <div className={"mapBoxView"}>
             <Map
                 style="mapbox://styles/mapbox/streets-v9"
                 zoom={[11]}

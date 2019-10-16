@@ -1,13 +1,13 @@
 import { combineReducers } from 'redux';
 
-/*const provinceReducer = (state = [], action) => {
+const provinceReducer = (state = [], action) => {
     switch (action.type) {
         case "FETCH_PROVINCE_ARMS":
             return action.payload;
         default:
             return state
     }
-};*/
+};
 const countyReducer = (state = [], action) => {
        switch (action.type) {
            case "FETCH_COUNTY_ARMS":
@@ -42,7 +42,7 @@ const unitsReducer = (state = {}, action) => {
 };
 
 export default combineReducers({
-    // provinces: provinceReducer,
+    provinces: provinceReducer,
     counties: countyReducer,
     municipalities: municipalityReducer,
     coordinates: coordinatesReducer,

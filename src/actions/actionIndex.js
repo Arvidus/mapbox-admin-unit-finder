@@ -1,6 +1,7 @@
 import nominatim from "../api/nominatim";
 
 export const getGeoData = (latitude, longitude) => async dispatch => {
+
     const response = await nominatim.get(`reverse?lat=${latitude}&lon=${longitude}&format=json`);
 
     console.log(response.data);
@@ -12,7 +13,12 @@ export const getGeoData = (latitude, longitude) => async dispatch => {
 
     const getUnitNames = (objectType, unitType) => {
         if (objectType.includes("s " + unitType)) {
-            return objectType.substring(0, objectType.indexOf("s " + unitType));
+            if (objectType.includes("äs " + unitType) || objectType.includes("ås " + unitType) ||
+                objectType.includes("Grums " + unitType) || objectType.includes("fors " + unitType)){
+                return objectType.substring(0, objectType.indexOf(" " + unitType));
+            } else {
+                return objectType.substring(0, objectType.indexOf("s " + unitType));
+            }
         } else if (objectType.includes(" " + unitType)) {
             return objectType.substring(0, objectType.indexOf(" " + unitType));
         } else {
@@ -20,14 +26,13 @@ export const getGeoData = (latitude, longitude) => async dispatch => {
         }
     };
 
-    county = getUnitNames(response.data.objectType.state, "län");
+    county = getUnitNames(response.data.address.state, "län");
 
     if (response.data.address.county) {
-        municipality = getUnitNames(response.data.objectType.county, "kommun");
+        municipality = getUnitNames(response.data.address.county, "kommun");
     } else if (response.data.address.town) {
-        municipality = getUnitNames(response.data.objectType.town, "kommun");
+        municipality = getUnitNames(response.data.address.town, "kommun");
     }
-
 
     /* if (response.data.address.state.includes("s län")) {
          county = response.data.address.state.substring(0, response.data.address.state.indexOf("s län"));

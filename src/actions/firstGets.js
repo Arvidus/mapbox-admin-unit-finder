@@ -30,19 +30,19 @@ const buildUrlArray = function (response) {
 
 export const getArms = () => async dispatch => {
 
-    // const provinceUrl = buildUrl("Galleri_över_landskapsvapen_i_Sverige");
+    const provinceUrl = buildUrl("Galleri_över_landskapsvapen_i_Sverige");
     const countyUrl = buildUrl("Galleri_över_länsvapen_i_Sverige");
     const municipalityUrl = buildUrl("Kommunvapen_i_Sverige");
 
-    // const provinceResponse = await wikipedia.get(provinceUrl);
+    const provinceResponse = await wikipedia.get(provinceUrl);
     const countyResponse = await wikipedia.get(countyUrl);
     const municipalityResponse = await wikipedia.get(municipalityUrl);
 
-    // const provinceArray = buildUrlArray(provinceResponse);
+    const provinceArray = buildUrlArray(provinceResponse);
     const countyArray = buildUrlArray(countyResponse);
     const municipalityArray = buildUrlArray(municipalityResponse);
 
-    // dispatch({ type: "FETCH_PROVINCE_ARMS", payload: provinceArray });
+    dispatch({ type: "FETCH_PROVINCE_ARMS", payload: provinceArray });
     dispatch({type: "FETCH_COUNTY_ARMS", payload: countyArray});
     dispatch({type: "FETCH_MUNICIPAL_ARMS", payload: municipalityArray});
 };

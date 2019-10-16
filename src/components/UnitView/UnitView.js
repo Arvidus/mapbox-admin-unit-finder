@@ -19,6 +19,12 @@ const UnitView = ({getArms, getGeoData, counties, municipalities, units, coordin
                 console.log(unitArray[i]);
                 unitUrl = unitArray[i];
                 break;
+            } else if (unitArray[i].includes("Upplands_vapen")) {
+                console.log(unitArray[i]);
+                unitUrl = unitArray[i];
+            } else if (unitArray[i].includes("Malung")) {
+                console.log(unitArray[i]);
+                unitUrl = unitArray[i];
             }
         }
         return <img alt={unitType} src={unitUrl}/>
@@ -54,12 +60,12 @@ const UnitView = ({getArms, getGeoData, counties, municipalities, units, coordin
             <div>
                 {getUnits(counties, units.county)}
                 {/*{getCounty(counties, units)}*/}
-                {units.county}
+                {" " +  units.county}
             </div>
             <div>
                 {getUnits(municipalities, units.municipality)}
                 {/*{getMunicipality(municipalities, units)}*/}
-                {units.municipality}
+                {" " +  units.municipality}
             </div>
         </div>
     )
