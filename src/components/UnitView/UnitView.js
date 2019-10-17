@@ -4,7 +4,7 @@ import {connect} from 'react-redux';
 import {getArms} from "../../actions/firstGets";
 import {getGeoData} from "../../actions/actionIndex";
 
-const UnitView = ({getArms, getGeoData, counties, municipalities, units, coordinates}) => {
+const UnitView = ({getArms, getGeoData, counties, municipalities, provinces, units, coordinates}) => {
 
     useEffect(() => {
         getArms();
@@ -58,6 +58,11 @@ const UnitView = ({getArms, getGeoData, counties, municipalities, units, coordin
     return (
         <div>
             <div>
+                {getUnits(provinces, units.province)}
+                {/*{getCounty(counties, units)}*/}
+                {" " +  units.province}
+            </div>
+            <div>
                 {getUnits(counties, units.county)}
                 {/*{getCounty(counties, units)}*/}
                 {" " +  units.county}
@@ -73,7 +78,7 @@ const UnitView = ({getArms, getGeoData, counties, municipalities, units, coordin
 
 const mapStateToProps = (state) => {
     return {
-        // provinces: state.provinces,
+        provinces: state.provinces,
         counties: state.counties,
         municipalities: state.municipalities,
         coordinates: state.coordinates,

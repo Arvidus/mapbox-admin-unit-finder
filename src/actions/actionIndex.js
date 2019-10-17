@@ -1,4 +1,5 @@
 import nominatim from "../api/nominatim";
+import Provinces from "../provinces";
 
 export const getGeoData = (latitude, longitude) => async dispatch => {
 
@@ -6,15 +7,16 @@ export const getGeoData = (latitude, longitude) => async dispatch => {
 
     console.log(response.data);
 
+    const provinceArray = Provinces;
+
     let county;
     let municipality;
-
-    // response.data.objectType.state
+    let province;
 
     const getUnitNames = (objectType, unitType) => {
         if (objectType.includes("s " + unitType)) {
             if (objectType.includes("äs " + unitType) || objectType.includes("ås " + unitType) ||
-                objectType.includes("Grums " + unitType) || objectType.includes("fors " + unitType)){
+                objectType.includes("Grums " + unitType) || objectType.includes("fors " + unitType)) {
                 return objectType.substring(0, objectType.indexOf(" " + unitType));
             } else {
                 return objectType.substring(0, objectType.indexOf("s " + unitType));
@@ -34,33 +36,23 @@ export const getGeoData = (latitude, longitude) => async dispatch => {
         municipality = getUnitNames(response.data.address.town, "kommun");
     }
 
-    /* if (response.data.address.state.includes("s län")) {
-         county = response.data.address.state.substring(0, response.data.address.state.indexOf("s län"));
-     } else if (response.data.address.state.includes(" län")) {
-         county = response.data.address.state.substring(0, response.data.address.state.indexOf(" län"));
-     } else {
-         county = response.data.address.state;
-     }*/
+    let tempArray;
 
-    /*if (response.data.address.county) {
-        if (response.data.address.county.includes("s kommun")) {
-            municipality = response.data.address.county.substring(0, response.data.address.county.indexOf("s kommun"));
-        } else if (response.data.address.county.includes(" kommun")) {
-            municipality = response.data.address.county.substring(0, response.data.address.county.indexOf(" kommun"));
-        } else {
-            municipality = response.data.address.county;
+    loop1:
+    for (let i = 0; i < Object.keys(provinceArray).length; i++){
+        tempArray = provinceArray[Object.keys(provinceArray)[i]];
+        for (let j = 0; j < tempArray.length; j++){
+            if (tempArray[j] === municipality){
+                province = Object.keys(provinceArray)[i];
+                break loop1;
+            }
         }
-    } else if (response.data.address.town) {
-        if (response.data.address.town.includes("s kommun")) {
-            municipality = response.data.address.town.substring(0, response.data.address.town.indexOf("s kommun"));
-        } else {
-            municipality = response.data.address.town.substring(0, response.data.address.town.indexOf(" kommun"));
-        }
-    }*/
+    }
 
     const units = {
         county,
-        municipality
+        municipality,
+        province
     };
 
     console.log(units);
@@ -71,4 +63,9 @@ export const getGeoData = (latitude, longitude) => async dispatch => {
 export const getCoordinates = (latitude, longitude) => (dispatch) => {
     // console.log("Gettin coordinates");
     dispatch({type: "FETCH_COORDINATES", payload: {lat: latitude, lon: longitude}})
+};
+
+export const getProvinces = () => {
+    let provinces = Provinces;
+    console.log(provinces);
 };
