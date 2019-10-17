@@ -11,19 +11,27 @@ const buildUrl = function (title) {
 
 const buildUrlArray = function (response) {
 
-    console.log(response.data.query.pages[0].images.length);
+    // console.log(response.data.query.pages[0].images.length);
 
     let imageUrlArray = [];
 
     response.data.query.pages[0].images.forEach(function (page) {
 
-        if (page.title.toLowerCase().includes("vapen") || page.title.toLowerCase().includes("arms")) {
+        if (page.title.toLowerCase().includes("halmstad")){
+            imageUrlArray = [...imageUrlArray,
+                "https://commons.wikimedia.org/wiki/Special:FilePath/File:Halmstad_vapen.svg?width=50"]
+        } else if (page.title.toLowerCase().includes("landskrona")) {
+            imageUrlArray = [...imageUrlArray,
+                "https://commons.wikimedia.org/wiki/Special:FilePath/File:Landskrona_vapen.svg?width=50"]
+        }
+        else if (page.title.toLowerCase().includes("vapen") || page.title.toLowerCase().includes("arms")) {
             imageUrlArray = [...imageUrlArray, "https://commons.wikimedia.org/wiki/Special:FilePath/"
             + page.title.split(' ').join('_').split('Fil:').join('File:') + "?width=50"];
         }
+
     });
 
-    console.log(imageUrlArray);
+    // console.log(imageUrlArray);
 
     return imageUrlArray;
 };
