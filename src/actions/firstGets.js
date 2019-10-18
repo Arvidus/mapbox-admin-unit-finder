@@ -31,7 +31,7 @@ const buildUrlArray = function (response) {
 
     });
 
-    // console.log(imageUrlArray);
+    console.log(imageUrlArray);
 
     return imageUrlArray;
 };

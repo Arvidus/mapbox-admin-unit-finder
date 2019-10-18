@@ -1,5 +1,5 @@
 import React, {useEffect} from 'react';
-import ReactMapboxGl, {Layer, Popup, Feature} from "react-mapbox-gl";
+import ReactMapboxGl from "react-mapbox-gl";
 import {connect} from 'react-redux';
 import {getGeoData} from "../../actions/actionIndex";
 import {getArms} from "../../actions/firstGets";
@@ -18,7 +18,7 @@ const MapBoxView = ({getGeoData, getArms}) => {
     useEffect(() => {
         getArms();
         getGeoData(59.3329927, 17.9811692);
-    }, []);
+    }, [getArms, getGeoData]);
 
     const setMapCoordinates = (map, evt) => {
         getGeoData(evt.lngLat.lat, evt.lngLat.lng);
