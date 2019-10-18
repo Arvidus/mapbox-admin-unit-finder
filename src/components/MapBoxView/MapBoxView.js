@@ -2,10 +2,12 @@ import React, {useEffect} from 'react';
 import ReactMapboxGl, {Layer, Popup, Feature} from "react-mapbox-gl";
 import {connect} from 'react-redux';
 import {getGeoData} from "../../actions/actionIndex";
+import {getArms} from "../../actions/firstGets";
 
 import './MapBoxViewStyle.css'
+import InfoPopup from "./InfoPopup/InfoPopup";
 
-const MapBoxView = ({getGeoData, coordinates}) => {
+const MapBoxView = ({getGeoData, getArms}) => {
 
     const Map = ReactMapboxGl({
         container: 'Map',
@@ -13,11 +15,15 @@ const MapBoxView = ({getGeoData, coordinates}) => {
         classes: ["name"]
     });
 
-    const getMapCoordinates = (map, evt) => {
+    useEffect(() => {
+        getArms();
+        getGeoData(59.3329927, 17.9811692);
+    }, []);
 
+    const setMapCoordinates = (map, evt) => {
         getGeoData(evt.lngLat.lat, evt.lngLat.lng);
-        console.log(coordinates);
     };
+
 
     return (
         <div className={"mapBoxView"}>
@@ -25,23 +31,20 @@ const MapBoxView = ({getGeoData, coordinates}) => {
                 style="mapbox://styles/mapbox/streets-v9"
                 zoom={[11]}
                 center={[17.9811692, 59.3329927]}
-                onClick={getMapCoordinates}
+                onClick={setMapCoordinates}
                 containerStyle={{
                     height: "100vh",
                     width: "100%"
                 }}
             >
+                <InfoPopup/>
             </Map>
         </div>
     );
 };
 
-const mapStateToProps = (state) => {
-    return {
-        coordinates: state.coordinates
-    }
-};
 
-export default connect(mapStateToProps, {
-    getGeoData
+export default connect(null, {
+    getGeoData,
+    getArms
 })(MapBoxView);

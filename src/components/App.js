@@ -1,13 +1,12 @@
 import React from 'react';
 
-import UnitView from "./UnitView/UnitView";
+import UnitView from "./MapBoxView/InfoPopup/UnitView/UnitView";
 import MapBoxView from "./MapBoxView/MapBoxView";
 
 const App = () => {
 
     return (
         <div>
-            <UnitView/>
             <MapBoxView/>
         </div>
     );

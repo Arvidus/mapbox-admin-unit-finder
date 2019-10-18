@@ -57,13 +57,14 @@ export const getGeoData = (latitude, longitude) => async dispatch => {
 
     console.log(units);
 
-    dispatch({type: "FETCH_UNITS", payload: units})
-};
-
-export const getCoordinates = (latitude, longitude) => (dispatch) => {
-    // console.log("Gettin coordinates");
+    dispatch({type: "FETCH_UNITS", payload: units});
     dispatch({type: "FETCH_COORDINATES", payload: {lat: latitude, lon: longitude}})
 };
+
+/*export const getCoordinates = (latitude, longitude) => (dispatch) => {
+    // console.log("Gettin coordinates");
+    dispatch({type: "FETCH_COORDINATES", payload: {lat: latitude, lon: longitude}})
+};*/
 
 export const getProvinces = () => {
     let provinces = Provinces;

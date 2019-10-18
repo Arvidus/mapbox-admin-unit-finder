@@ -24,7 +24,7 @@ const municipalityReducer = (state = [], action) => {
             return state
     }
 };
-const coordinatesReducer = (state = {lat: 59.3329927, lon: 17.9811692}, action) => {
+const coordinatesReducer = (state = {}, action) => {
     switch (action.type) {
         case "FETCH_COORDINATES":
             return action.payload;
