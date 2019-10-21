@@ -28,7 +28,7 @@ const MapBoxView = ({getGeoData, getArms}) => {
     return (
         <div className={"mapBoxView"}>
             <Map
-                style="mapbox://styles/mapbox/streets-v9"
+                style="mapbox://styles/mapbox/streets-v11"
                 zoom={[11]}
                 center={[17.9811692, 59.3329927]}
                 onClick={setMapCoordinates}

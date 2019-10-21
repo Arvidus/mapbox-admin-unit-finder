@@ -14,13 +14,11 @@ const UnitView = ({counties, municipalities, provinces, units}) => {
             }  else if (unitArray[i].includes("Upplands_vapen")) {
                 unitUrl = unitArray[i];
             } else if (unitArray[i].includes("Skoevde") && !unitType.includes("Malung")) {
-                console.log(unitArray[i]);
                 unitUrl = unitArray[i];
             } else if (unitArray[i].includes("Malung")) {
                 unitUrl = unitArray[i];
             }
         }
-        console.log(unitUrl);
         return <img alt={unitType} src={unitUrl}/>
     };
 
