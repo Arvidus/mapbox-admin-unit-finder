@@ -25,3 +25,5 @@ A single-page application that reads coordinates and calculates in which Swedish
 -	This application was developed using JavaScript-based front end framework ReactJS along with JavaScript library Redux. MapBox Graphical Layout was used to render the interactive map. Administrative units is calculated using Nominatim API by OpenStreetMaps. Links for images of administrative coat of arms is loaded from Wikipedia.com using MediaWiki API.
 
 -	The application is a proof of concept for future projects, which involves GPS-based and augmented reality applications using mostly mobile phones.
+
+-	The application's preformance speed is lacking and is in need of optimization. It is too reliant on string-reading to find and generate image links and names for each administrative unit.
