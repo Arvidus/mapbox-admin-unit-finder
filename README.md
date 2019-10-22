@@ -18,7 +18,7 @@ A single-page application that reads coordinates and calculates in which Swedish
 
 -	To read coordinates, click anywhere witihin Swedish sovereign territory on the map to read coordinates and display Swedish administrative units (name and administrative emblem in shape of coat of arms).
 
--	OBS: The application only functions with coordinates within Swedish territory. Any other country's territory will result in an error screen, in which case; refresh page in web browser to restart application.
+-	OBS: The application only functions with coordinates within Swedish territory. Any other country's territory will result in an alert-popup.
 
 -- **Developer's Notes** --
 
