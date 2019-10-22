@@ -5,15 +5,15 @@ export const getGeoData = (latitude, longitude) => async dispatch => {
 
     const response = await nominatim.get(`reverse?lat=${latitude}&lon=${longitude}&format=json`);
 
-    console.log(response.data);
-
-    const provinceArray = Provinces;
-
-    let county;
-    let municipality;
-    let province;
-
     if (response.data.address.country === "Sverige") {
+
+        console.log(response.data);
+
+        const provinceArray = Provinces;
+
+        let county;
+        let municipality;
+        let province;
 
         const getUnitNames = (objectType, unitType) => {
             if (objectType.includes("s " + unitType)) {
