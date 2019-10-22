@@ -11,7 +11,7 @@ const UnitView = ({counties, municipalities, provinces, units}) => {
             if (unitArray[i].includes(unitType.split(' ').join('_'))) {
                 unitUrl = unitArray[i];
                 break;
-            }  else if (unitArray[i].includes("Upplands_vapen")) {
+            } else if (unitArray[i].includes("Upplands_vapen")) {
                 unitUrl = unitArray[i];
             } else if (unitArray[i].includes("Skoevde") && !unitType.includes("Malung")) {
                 unitUrl = unitArray[i];
@@ -24,10 +24,12 @@ const UnitView = ({counties, municipalities, provinces, units}) => {
 
     return (
         <div>
-            <div>
-                {getUnits(provinces, units.province)}
-                {" " + units.province}
-            </div>
+            {/*{units.province !== units.county ?*/}
+                <div>
+                    {getUnits(provinces, units.province)}
+                    {" " + units.province}
+                </div>
+               {/*: null}*/}
             <div>
                 {getUnits(counties, units.county)}
                 {" " + units.county}
