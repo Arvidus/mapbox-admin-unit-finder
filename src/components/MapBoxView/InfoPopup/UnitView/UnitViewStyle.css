@@ -10,6 +10,11 @@
     margin-left: 4px;
 }
 
+.unitView img {
+    display: table-cell;
+    vertical-align: middle;
+}
+
 h3 {
     margin: 4px 0 4px 0;
     text-decoration: underline;
