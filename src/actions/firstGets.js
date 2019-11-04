@@ -1,9 +1,5 @@
 import wikipedia from "../api/wikipedia";
 
-// https://sv.wikipedia.org/w/api.php?format=json&formatversion=2&action=query&prop=images&titles=Landskap_i_Sverige&imlimit=500&pltitles&inprop=url&origin=*
-// https://sv.wikipedia.org/w/api.php?format=json&formatversion=2&action=query&prop=images&titles=Sveriges_l%C3%A4n&imlimit=500&pltitles&inprop=url&origin=*
-// https://sv.wikipedia.org/w/api.php?format=json&formatversion=2&action=query&prop=images&titles=Kommunvapen_i_Sverige&imlimit=500&pltitles&inprop=url&origin=*
-
 const getData = async (title) => {
     return await wikipedia.get("api.php", {
         params: {
@@ -21,8 +17,6 @@ const getData = async (title) => {
 };
 
 const buildUrlArray = function (response) {
-
-    // console.log(response.data.query.pages[0].images.length);
 
     let imageUrlArray = [];
 
