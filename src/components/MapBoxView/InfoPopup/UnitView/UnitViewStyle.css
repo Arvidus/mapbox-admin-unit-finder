@@ -1,0 +1,17 @@
+
+.unitView div {
+    display: table;
+    border-spacing: 4px 0;
+}
+
+.unitView span {
+    display: table-cell;
+    vertical-align: middle;
+    margin-left: 4px;
+}
+
+h3 {
+    margin: 4px 0 4px 0;
+    text-decoration: underline;
+    text-align: left;
+}

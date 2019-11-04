@@ -1,7 +1,7 @@
 import wikipedia from "../api/wikipedia";
 
-const getData = async (title) => {
-    return await wikipedia.get("api.php", {
+const getData = (title) => {
+    return wikipedia.get("api.php", {
         params: {
             format: "json",
             formatversion: 2,
@@ -9,7 +9,7 @@ const getData = async (title) => {
             prop: "images",
             titles: title,
             imlimit: 500,
-            pltitles: "",
+            pltitles: null,
             inprop: "url",
             origin: "*"
         }

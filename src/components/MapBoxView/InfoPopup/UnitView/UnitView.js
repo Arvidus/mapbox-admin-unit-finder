@@ -2,12 +2,16 @@ import React from 'react';
 
 import {connect} from 'react-redux';
 
+import './UnitViewStyle.css';
+
 const UnitView = ({counties, municipalities, provinces, units}) => {
 
     const getUnits = (unitArray, unitType) => {
 
         let unitUrl;
+
         for (let i = 0; i < unitArray.length; i++) {
+            console.log(unitArray[i]);
             if (unitArray[i].includes(unitType.split(' ').join('_'))) {
                 unitUrl = unitArray[i];
                 break;
@@ -23,20 +27,21 @@ const UnitView = ({counties, municipalities, provinces, units}) => {
     };
 
     return (
-        <div>
-            {/*{units.province !== units.county ?*/}
-                <div>
-                    {getUnits(provinces, units.province)}
-                    {" " + units.province}
-                </div>
-               {/*: null}*/}
+        <div className={"unitView"}>
+            <h3>Province</h3>
+            <div>
+                {getUnits(provinces, units.province)}
+                <span>{" " + units.province}</span>
+            </div>
+            <h3>County</h3>
             <div>
                 {getUnits(counties, units.county)}
-                {" " + units.county}
+                <span>{" " + units.county}</span>
             </div>
+            <h3>Municipality</h3>
             <div>
                 {getUnits(municipalities, units.municipality)}
-                {" " + units.municipality}
+                <span>{" " + units.municipality}</span>
             </div>
         </div>
     )

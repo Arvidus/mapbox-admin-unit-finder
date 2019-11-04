@@ -15,9 +15,9 @@ const MapBoxView = ({getGeoData, getArms}) => {
         classes: ["name"]
     });
 
-    useEffect(() => {
-        getArms();
-        getGeoData(59.3329927, 17.9811692);
+    useEffect(async () => {
+        await getArms();
+        await getGeoData(59.3329927, 17.9811692);
     }, [getArms, getGeoData]);
 
     const setMapCoordinates = (map, evt) => {
