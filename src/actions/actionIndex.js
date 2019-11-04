@@ -3,7 +3,13 @@ import Provinces from "../provinces";
 
 export const getGeoData = (latitude, longitude) => async dispatch => {
 
-    const response = await nominatim.get(`reverse?lat=${latitude}&lon=${longitude}&format=json`);
+    const response = await nominatim.get(`reverse/`, {
+        params: {
+            lat: latitude,
+            lon: longitude,
+            format: "json"
+        }
+    });
 
     if (response.data.address.country === "Sverige") {
 
