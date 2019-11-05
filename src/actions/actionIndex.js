@@ -1,17 +1,20 @@
-import nominatim from "../api/nominatim";
+import geoNames from "../api/geoNames";
 import Provinces from "../provinces";
 
 export const getGeoData = (latitude, longitude) => async dispatch => {
 
-    const response = await nominatim.get(`reverse/`, {
+    const userName = "arvidus";
+
+    const response = await geoNames.get(`countrySubdivisionJSON`, {
         params: {
             lat: latitude,
-            lon: longitude,
-            format: "json"
+            lng: longitude,
+            username: userName,
+            level: 2
         }
     });
 
-    if (response.data.address.country === "Sverige") {
+    if (response.data.countryName === "Sweden") {
 
         console.log(response.data);
 
@@ -36,12 +39,14 @@ export const getGeoData = (latitude, longitude) => async dispatch => {
             }
         };
 
-        county = getUnitNames(response.data.address.state, "län");
+        county = getUnitNames(response.data.adminName1, "län");
 
-        if (response.data.address.county) {
-            municipality = getUnitNames(response.data.address.county, "kommun");
-        } else if (response.data.address.town) {
-            municipality = getUnitNames(response.data.address.town, "kommun");
+        if (response.data.adminName2.includes("Kommun")) {
+            municipality = getUnitNames(response.data.adminName2, "Kommun");
+        } else if (response.data.adminName2.includes("kommun")) {
+            municipality = getUnitNames(response.data.adminName2, "kommun");
+        } else if (response.data.adminName2.includes("Municipality")) {
+            municipality = getUnitNames(response.data.adminName2, "Municipality");
         }
 
         let tempArray;

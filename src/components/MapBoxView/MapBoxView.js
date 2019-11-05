@@ -1,6 +1,6 @@
 import React, {useEffect} from 'react';
 import ReactMapboxGl from "react-mapbox-gl";
-import {connect} from 'react-redux';
+import {connect, useSelector} from 'react-redux';
 import {getGeoData} from "../../actions/actionIndex";
 import {getArms} from "../../actions/firstGets";
 
@@ -15,9 +15,9 @@ const MapBoxView = ({getGeoData, getArms}) => {
         classes: ["name"]
     });
 
-    useEffect(async () => {
-        await getArms();
-        await getGeoData(59.3329927, 17.9811692);
+    useEffect(() => {
+        getArms();
+        getGeoData(59.3329927, 17.9811692);
     }, [getArms, getGeoData]);
 
     const setMapCoordinates = (map, evt) => {

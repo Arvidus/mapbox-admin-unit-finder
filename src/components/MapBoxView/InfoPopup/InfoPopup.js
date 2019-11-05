@@ -7,7 +7,7 @@ const InfoPopup = props => {
 
     const coordinates = useSelector(state => state.coordinates);
 
-    return(
+    return (
         <Popup coordinates={[coordinates.lon, coordinates.lat]}>
             <UnitView/>
         </Popup>
