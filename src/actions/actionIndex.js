@@ -9,7 +9,7 @@ export const getGeoData = (latitude, longitude) => async dispatch => {
         params: {
             lat: latitude,
             lng: longitude,
-            username: userName,
+            username: "arvidus",
             level: 2
         }
     });
