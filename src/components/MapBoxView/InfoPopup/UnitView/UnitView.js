@@ -13,16 +13,16 @@ const UnitView = ({counties, municipalities, provinces, units}) => {
         console.log(unitType);
 
         if (unitType) {
-            for (let i = 0; i < unitArray.length; i++) {
-                if (unitArray[i].includes(unitType.split(' ').join('_'))) {
-                    unitUrl = unitArray[i];
+            for (let itemUrl of unitArray) {
+                if (itemUrl.includes(unitType.split(' ').join('_'))) {
+                    unitUrl = itemUrl;
                     break;
-                } else if (unitArray[i].includes("Upplands_vapen")) {
-                    unitUrl = unitArray[i];
-                } else if (unitArray[i].includes("Skoevde") && !unitType.includes("Malung")) {
-                    unitUrl = unitArray[i];
-                } else if (unitArray[i].includes("Malung")) {
-                    unitUrl = unitArray[i];
+                } else if (itemUrl.includes("Upplands_vapen")) {
+                    unitUrl = itemUrl;
+                } else if (itemUrl.includes("Skoevde") && !unitType.includes("Malung")) {
+                    unitUrl = itemUrl;
+                } else if (itemUrl.includes("Malung")) {
+                    unitUrl = itemUrl;
                 }
             }
             return <img alt={unitType} src={unitUrl}/>

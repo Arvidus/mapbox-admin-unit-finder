@@ -49,14 +49,12 @@ export const getGeoData = (latitude, longitude) => async dispatch => {
             municipality = getUnitNames(response.data.adminName2, "Municipality");
         }
 
-        let tempArray;
-
         loop1:
-            for (let i = 0; i < Object.keys(provinceArray).length; i++) {
-                tempArray = provinceArray[Object.keys(provinceArray)[i]];
-                for (let j = 0; j < tempArray.length; j++) {
-                    if (tempArray[j] === municipality) {
-                        province = Object.keys(provinceArray)[i];
+            for (let key of Object.keys(provinceArray)) {
+                for (let subKey of provinceArray[key]) {
+                    if (subKey === municipality) {
+                        console.log(key);
+                        province = key;
                         break loop1;
                     }
                 }
