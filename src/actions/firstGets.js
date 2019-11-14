@@ -16,21 +16,48 @@ const getData = (title) => {
     });
 };
 
-const buildUrlArray = function (response) {
+const buildUrlArray = function (response, unitType) {
 
     let imageUrlArray = [];
 
+
     response.data.query.pages[0].images.forEach(function (page) {
 
-        if (page.title.toLowerCase().includes("halmstad")) {
-            imageUrlArray = [...imageUrlArray,
-                "https://commons.wikimedia.org/wiki/Special:FilePath/File:Halmstad_vapen.svg?width=50"]
-        } else if (page.title.toLowerCase().includes("landskrona")) {
-            imageUrlArray = [...imageUrlArray,
-                "https://commons.wikimedia.org/wiki/Special:FilePath/File:Landskrona_vapen.svg?width=50"]
+
+        if (page.title.split('Fil:')[1].includes("Halmstad")) {
+            imageUrlArray = [...imageUrlArray, {
+                url: "https://commons.wikimedia.org/wiki/Special:FilePath/File:Halmstad_vapen.svg?width=50",
+                name: "Halmstad",
+                unitType
+            }]
+        } else if (page.title.split('Fil:')[1].includes("landskrona")) {
+            imageUrlArray = [...imageUrlArray, {
+                url: "https://commons.wikimedia.org/wiki/Special:FilePath/File:Landskrona_vapen.svg?width=50",
+                name: "Landskrona",
+                unitType
+            }]
+        } else if (page.title.split('Fil:')[1].includes("Väsby")) {
+            console.log(page.title);
+            imageUrlArray = [...imageUrlArray, {
+                url: "https://commons.wikimedia.org/wiki/Special:FilePath/File:Upplands_Väsby_vapen.svg?width=50",
+                name: "Upplands Väsby",
+                unitType
+            }]
+        } else if (page.title.split('Fil:')[1].includes("Skoevde")) {
+            console.log(page.title);
+            imageUrlArray = [...imageUrlArray, {
+                url: "https://commons.wikimedia.org/wiki/Special:FilePath/File:Skoevde_vapen.svg?width=50",
+                name: "Skövde",
+                unitType
+            }]
         } else if (page.title.toLowerCase().includes("vapen") || page.title.toLowerCase().includes("arms")) {
-            imageUrlArray = [...imageUrlArray, "https://commons.wikimedia.org/wiki/Special:FilePath/"
-            + page.title.split(' ').join('_').split('Fil:').join('File:') + "?width=50"];
+            imageUrlArray = [...imageUrlArray, {
+                url: "https://commons.wikimedia.org/wiki/Special:FilePath/" +
+                    page.title.split(' ').join('_').split('Fil:').join('File:') + "?width=50",
+                name: page.title.split('Fil:')[1].split('s ')[0].split(" v")[0]
+                    .split(" m")[0],
+                unitType
+            }];
         }
 
     });
@@ -46,9 +73,9 @@ export const getArms = () => async dispatch => {
     const countyResponse = await getData("Galleri_över_länsvapen_i_Sverige");
     const municipalityResponse = await getData("Kommunvapen_i_Sverige");
 
-    const provinceArray = buildUrlArray(provinceResponse);
-    const countyArray = buildUrlArray(countyResponse);
-    const municipalityArray = buildUrlArray(municipalityResponse);
+    const provinceArray = buildUrlArray(provinceResponse, "Province");
+    const countyArray = buildUrlArray(countyResponse, "County");
+    const municipalityArray = buildUrlArray(municipalityResponse, "Municipality");
 
     dispatch({type: "FETCH_PROVINCE_ARMS", payload: provinceArray});
     dispatch({type: "FETCH_COUNTY_ARMS", payload: countyArray});

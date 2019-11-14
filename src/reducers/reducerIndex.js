@@ -1,5 +1,12 @@
 import { combineReducers } from 'redux';
 
+
+// KOLLA EFTER I VISITS!!!!
+
+const payloadExists = (state, payload) => {
+    return state.find((s) => s.name === payload.name);
+};
+
 const provinceReducer = (state = [], action) => {
     switch (action.type) {
         case "FETCH_PROVINCE_ARMS":
@@ -40,11 +47,40 @@ const unitsReducer = (state = {}, action) => {
             return state
     }
 };
+const visitsReducer = (state = {
+    provinces: [],
+    counties: [],
+    municipalities: []
+}, action) => {
+    switch (action.type) {
+        case "FETCH_PROVINCES":
+            if (payloadExists(state.provinces, action.payload)){
+                return state
+            } else {
+                return {...state, provinces: [...state.provinces, action.payload]};
+            }
+        case "FETCH_COUNTIES":
+            if (payloadExists(state.counties, action.payload)){
+                return state
+            } else {
+                return {...state, counties: [...state.counties, action.payload]};
+            }
+        case "FETCH_MUNICIPALITIES":
+            if (payloadExists(state.municipalities, action.payload)){
+                return state
+            } else {
+                return {...state, municipalities: [...state.municipalities, action.payload]};
+            }
+        default:
+            return state
+    }
+};
 
 export default combineReducers({
     provinces: provinceReducer,
     counties: countyReducer,
     municipalities: municipalityReducer,
     coordinates: coordinatesReducer,
-    units: unitsReducer
+    units: unitsReducer,
+    visits: visitsReducer
 });

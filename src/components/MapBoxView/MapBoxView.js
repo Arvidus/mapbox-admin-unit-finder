@@ -1,7 +1,7 @@
 import React, {useEffect} from 'react';
 import ReactMapboxGl from "react-mapbox-gl";
 import {connect, useSelector} from 'react-redux';
-import {getGeoData} from "../../actions/actionIndex";
+import {getGeoData, setVisits} from "../../actions/actionIndex";
 import {getArms} from "../../actions/firstGets";
 
 import './MapBoxViewStyle.css'

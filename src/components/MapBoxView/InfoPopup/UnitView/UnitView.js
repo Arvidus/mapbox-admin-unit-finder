@@ -1,31 +1,37 @@
 import React from 'react';
-
 import {connect} from 'react-redux';
+
+import {setVisits} from "../../../../actions/actionIndex";
 
 import './UnitViewStyle.css';
 
-const UnitView = ({counties, municipalities, provinces, units}) => {
+const UnitView = ({counties, municipalities, provinces, units, setVisits}) => {
 
-    const getUnits = (unitArray, unitType) => {
+    const getUnits = (unitArray, unitName) => {
 
         let unitUrl;
 
-        console.log(unitType);
-
-        if (unitType) {
-            for (let itemUrl of unitArray) {
-                if (itemUrl.includes(unitType.split(' ').join('_'))) {
-                    unitUrl = itemUrl;
+        if (unitName) {
+            for (let item of unitArray) {
+                if (item.url.includes(unitName.split(' ').join('_'))) {
+                    console.log(item.name);
+                    console.log(item.url);
+                    unitUrl = item.url;
+                    setVisits(item);
                     break;
-                } else if (itemUrl.includes("Upplands_vapen")) {
-                    unitUrl = itemUrl;
-                } else if (itemUrl.includes("Skoevde") && !unitType.includes("Malung")) {
-                    unitUrl = itemUrl;
-                } else if (itemUrl.includes("Malung")) {
-                    unitUrl = itemUrl;
+                } else if (unitName === "Malung-Sälen" && item.name === "Malung"){
+                    console.log(item.url);
+                    unitUrl = item.url;
+                    setVisits(item);
+                    break;
+                } else if (unitName === "Skövde"){
+                    console.log(item.url);
+                    unitUrl = item.url;
+                    setVisits(item);
+                    break;
                 }
             }
-            return <img alt={unitType} src={unitUrl}/>
+            return <img alt={unitName} src={unitUrl}/>
         } else {
             return <div>Loading...</div>
         }
@@ -65,4 +71,6 @@ const mapStateToProps = (state) => {
     }
 };
 
-export default connect(mapStateToProps)(UnitView);
+export default connect(mapStateToProps, {
+    setVisits
+})(UnitView);

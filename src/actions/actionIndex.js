@@ -3,6 +3,8 @@ import Provinces from "../provinces";
 
 export const getGeoData = (latitude, longitude) => async dispatch => {
 
+    dispatch({type: "FETCH_COORDINATES", payload: {lat: latitude, lon: longitude}});
+
     const userName = "arvidus";
 
     const response = await geoNames.get(`countrySubdivisionJSON`, {
@@ -66,22 +68,27 @@ export const getGeoData = (latitude, longitude) => async dispatch => {
             province
         };
 
-        console.log(units);
-
         dispatch({type: "FETCH_UNITS", payload: units});
-        dispatch({type: "FETCH_COORDINATES", payload: {lat: latitude, lon: longitude}})
 
     } else {
         alert("Please select coordinates within Swedish territory")
     }
 };
 
-/*export const getCoordinates = (latitude, longitude) => (dispatch) => {
-    // console.log("Gettin coordinates");
-    dispatch({type: "FETCH_COORDINATES", payload: {lat: latitude, lon: longitude}})
-};*/
-
-export const getProvinces = () => {
-    let provinces = Provinces;
-    console.log(provinces);
+export const setVisits = (unit) => dispatch => {
+    switch (unit.unitType) {
+        case "Province":
+            dispatch({type: "FETCH_PROVINCES", payload: unit});
+            break;
+        case "County":
+            dispatch({type: "FETCH_COUNTIES", payload: unit});
+            break;
+        case "Municipality":
+            dispatch({type: "FETCH_MUNICIPALITIES", payload: unit});
+            break;
+        default:
+            return
+    }
 };
+
+
