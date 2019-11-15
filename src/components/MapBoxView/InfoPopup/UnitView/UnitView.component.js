@@ -1,11 +1,11 @@
 import React from 'react';
 import {connect} from 'react-redux';
 
-import {setVisits} from "../../../../actions/actionIndex";
+import {setVisits} from "../../../../redux/actions/actionIndex.actions";
 
-import './UnitViewStyle.css';
+import './UnitViewStyle.styles.css';
 
-const UnitView = ({counties, municipalities, provinces, units, setVisits}) => {
+const UnitViewComponent = ({counties, municipalities, provinces, units, setVisits}) => {
 
     const getUnits = (unitArray, unitName) => {
 
@@ -19,16 +19,20 @@ const UnitView = ({counties, municipalities, provinces, units, setVisits}) => {
                     unitUrl = item.url;
                     setVisits(item);
                     break;
-                } else if (unitName === "Malung-Sälen" && item.name === "Malung"){
+                } else if (unitName === "Skövde" && item.name === "Skövde") {
                     console.log(item.url);
                     unitUrl = item.url;
                     setVisits(item);
                     break;
-                } else if (unitName === "Skövde"){
+                } else if (unitName === "Malung-Sälen" && item.name === "Malung") {
                     console.log(item.url);
                     unitUrl = item.url;
                     setVisits(item);
                     break;
+                } else if (unitName === "Uppsala" && item.name === "Uppsala") {
+                    console.log(item.url);
+                    unitUrl = item.url;
+                    setVisits(item);
                 }
             }
             return <img alt={unitName} src={unitUrl}/>
@@ -73,4 +77,4 @@ const mapStateToProps = (state) => {
 
 export default connect(mapStateToProps, {
     setVisits
-})(UnitView);
+})(UnitViewComponent);

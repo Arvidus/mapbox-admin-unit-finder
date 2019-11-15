@@ -1,5 +1,5 @@
-import geoNames from "../api/geoNames";
-import Provinces from "../provinces";
+import geoNames from "../../api/geoNames.api";
+import Provinces from "../../provinces";
 
 export const getGeoData = (latitude, longitude) => async dispatch => {
 

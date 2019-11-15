@@ -1,4 +1,4 @@
-import wikipedia from "../api/wikipedia";
+import wikipedia from "../../api/wikipedia.api";
 
 const getData = (title) => {
     return wikipedia.get("api.php", {
@@ -30,13 +30,13 @@ const buildUrlArray = function (response, unitType) {
                 name: "Halmstad",
                 unitType
             }]
-        } else if (page.title.split('Fil:')[1].includes("landskrona")) {
+        } else if (page.title.split('Fil:')[1].includes("Landskrona")) {
             imageUrlArray = [...imageUrlArray, {
                 url: "https://commons.wikimedia.org/wiki/Special:FilePath/File:Landskrona_vapen.svg?width=50",
                 name: "Landskrona",
                 unitType
             }]
-        } else if (page.title.split('Fil:')[1].includes("Väsby")) {
+        } else if (page.title.split('Fil:')[1].includes("Upplands_Väsby")) {
             console.log(page.title);
             imageUrlArray = [...imageUrlArray, {
                 url: "https://commons.wikimedia.org/wiki/Special:FilePath/File:Upplands_Väsby_vapen.svg?width=50",
@@ -50,6 +50,13 @@ const buildUrlArray = function (response, unitType) {
                 name: "Skövde",
                 unitType
             }]
+        } else if (page.title.split('Fil:')[1].includes("Uppland") && unitType === "County") {
+                console.log(page.title);
+                imageUrlArray = [...imageUrlArray, {
+                    url: "https://commons.wikimedia.org/wiki/Special:FilePath/File:Upplands_vapen.svg?width=50",
+                    name: "Uppsala",
+                    unitType
+                }]
         } else if (page.title.toLowerCase().includes("vapen") || page.title.toLowerCase().includes("arms")) {
             imageUrlArray = [...imageUrlArray, {
                 url: "https://commons.wikimedia.org/wiki/Special:FilePath/" +
