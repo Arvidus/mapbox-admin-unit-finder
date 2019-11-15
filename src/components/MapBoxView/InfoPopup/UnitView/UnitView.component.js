@@ -1,7 +1,7 @@
 import React from 'react';
 import {connect} from 'react-redux';
 
-import {setVisits} from "../../../../redux/actions/actionIndex.actions";
+import {setVisits} from "../../../../redux/actions/index.actions";
 
 import './UnitViewStyle.styles.css';
 
