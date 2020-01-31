@@ -1,13 +1,14 @@
 import React, {useEffect} from 'react';
 import ReactMapboxGl from "react-mapbox-gl";
 import {connect} from 'react-redux';
-import {getGeoData} from "../../actions/actionIndex";
-import {getArms} from "../../actions/firstGets";
+import {getGeoData} from "../../redux/actions/index.actions";
+import {getArms} from "../../redux/actions/firstGets.actions";
 
-import './MapBoxViewStyle.css'
-import InfoPopup from "./InfoPopup/InfoPopup";
+import './MapBoxViewStyle.styles.css'
+import InfoPopup from "./InfoPopup/InfoPopup.component";
+import VisitList from "./VisitList/VisitList.component";
 
-const MapBoxView = ({getGeoData, getArms}) => {
+const MapBoxViewComponent = ({getGeoData, getArms}) => {
 
     const Map = ReactMapboxGl({
         container: 'Map',
@@ -15,9 +16,9 @@ const MapBoxView = ({getGeoData, getArms}) => {
         classes: ["name"]
     });
 
-    useEffect(async () => {
-        await getArms();
-        await getGeoData(59.3329927, 17.9811692);
+    useEffect(() => {
+        getArms();
+        getGeoData(59.3329927, 17.9811692);
     }, [getArms, getGeoData]);
 
     const setMapCoordinates = (map, evt) => {
@@ -27,6 +28,7 @@ const MapBoxView = ({getGeoData, getArms}) => {
 
     return (
         <div className={"mapBoxView"}>
+            <VisitList/>
             <Map
                 style="mapbox://styles/mapbox/streets-v11"
                 zoom={[11]}
@@ -47,4 +49,4 @@ const MapBoxView = ({getGeoData, getArms}) => {
 export default connect(null, {
     getGeoData,
     getArms
-})(MapBoxView);
+})(MapBoxViewComponent);

@@ -7,6 +7,7 @@
 .unitView span {
     display: table-cell;
     vertical-align: middle;
+    horiz-align: center;
     margin-left: 4px;
 }
 
