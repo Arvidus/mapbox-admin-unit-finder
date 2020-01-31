@@ -1,6 +1,6 @@
 import axios from 'axios';
 
 export default axios.create({
-    baseURL: 'http://api.geonames.org/'
+    baseURL: 'https://secure.geonames.org/'
 })
 
