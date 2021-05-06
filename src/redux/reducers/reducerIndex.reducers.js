@@ -1,8 +1,5 @@
 import { combineReducers } from 'redux';
 
-
-// KOLLA EFTER I VISITS!!!!
-
 const payloadExists = (state, payload) => {
     return state.find((s) => s.name === payload.name);
 };

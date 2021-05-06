@@ -11,7 +11,7 @@ export const getGeoData = (latitude, longitude) => async dispatch => {
         params: {
             lat: latitude,
             lng: longitude,
-            username: "arvidus",
+            username: userName,
             level: 2
         }
     });
@@ -61,7 +61,6 @@ export const getGeoData = (latitude, longitude) => async dispatch => {
                     }
                 }
             }
-
         const units = {
             county,
             municipality,
