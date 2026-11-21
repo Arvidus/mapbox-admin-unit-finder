@@ -1,93 +1,66 @@
 import geoNames from "../../api/geoNames.api";
-import Provinces from "../../provinces";
+import provinces from "../../provinces";
+
+const GEONAMES_USERNAME = "arvidus";
+
+const MUNICIPALITY_SUFFIXES = ["Kommun", "kommun", "Municipality"];
+
+// Names where the "s" before the suffix belongs to the name itself (e.g. "Grums kommun").
+const KEEP_S_ENDINGS = ["äs", "ås", "Grums", "fors"];
+
+const VISIT_ACTIONS = {
+    Province: "FETCH_PROVINCES",
+    County: "FETCH_COUNTIES",
+    Municipality: "FETCH_MUNICIPALITIES"
+};
+
+// "Hallands län" -> "Halland", "Grums kommun" -> "Grums", "Stockholm" -> "Stockholm"
+const stripUnitSuffix = (fullName, suffix) => {
+    if (fullName.includes(`s ${suffix}`)) {
+        const keepS = KEEP_S_ENDINGS.some(ending => fullName.includes(`${ending} ${suffix}`));
+        return fullName.substring(0, fullName.indexOf(keepS ? ` ${suffix}` : `s ${suffix}`));
+    }
+    if (fullName.includes(` ${suffix}`)) {
+        return fullName.substring(0, fullName.indexOf(` ${suffix}`));
+    }
+    return fullName;
+};
+
+const getMunicipality = (adminName2 = "") => {
+    const suffix = MUNICIPALITY_SUFFIXES.find(s => adminName2.includes(s));
+    return suffix ? stripUnitSuffix(adminName2, suffix) : undefined;
+};
+
+const getProvince = (municipality) =>
+    Object.entries(provinces).find(([, municipalities]) => municipalities.includes(municipality))?.[0];
 
 export const getGeoData = (latitude, longitude) => async dispatch => {
-
     dispatch({type: "FETCH_COORDINATES", payload: {lat: latitude, lon: longitude}});
 
-    const userName = "arvidus";
-
-    const response = await geoNames.get(`countrySubdivisionJSON`, {
+    const {data} = await geoNames.get("countrySubdivisionJSON", {
         params: {
             lat: latitude,
             lng: longitude,
-            username: userName,
+            username: GEONAMES_USERNAME,
             level: 2
         }
     });
 
-    if (response.data.countryName === "Sweden") {
-
-        console.log(response.data);
-
-        const provinceArray = Provinces;
-
-        let county;
-        let municipality;
-        let province;
-
-        const getUnitNames = (objectType, unitType) => {
-            if (objectType.includes("s " + unitType)) {
-                if (objectType.includes("äs " + unitType) || objectType.includes("ås " + unitType) ||
-                    objectType.includes("Grums " + unitType) || objectType.includes("fors " + unitType)) {
-                    return objectType.substring(0, objectType.indexOf(" " + unitType));
-                } else {
-                    return objectType.substring(0, objectType.indexOf("s " + unitType));
-                }
-            } else if (objectType.includes(" " + unitType)) {
-                return objectType.substring(0, objectType.indexOf(" " + unitType));
-            } else {
-                return objectType;
-            }
-        };
-
-        county = getUnitNames(response.data.adminName1, "län");
-
-        if (response.data.adminName2.includes("Kommun")) {
-            municipality = getUnitNames(response.data.adminName2, "Kommun");
-        } else if (response.data.adminName2.includes("kommun")) {
-            municipality = getUnitNames(response.data.adminName2, "kommun");
-        } else if (response.data.adminName2.includes("Municipality")) {
-            municipality = getUnitNames(response.data.adminName2, "Municipality");
-        }
-
-        loop1:
-            for (let key of Object.keys(provinceArray)) {
-                for (let subKey of provinceArray[key]) {
-                    if (subKey === municipality) {
-                        console.log(key);
-                        province = key;
-                        break loop1;
-                    }
-                }
-            }
-        const units = {
-            county,
-            municipality,
-            province
-        };
-
-        dispatch({type: "FETCH_UNITS", payload: units});
-
-    } else {
-        alert("Please select coordinates within Swedish territory")
+    if (data.countryName !== "Sweden") {
+        alert("Please select coordinates within Swedish territory");
+        return;
     }
+
+    const county = stripUnitSuffix(data.adminName1, "län");
+    const municipality = getMunicipality(data.adminName2);
+    const province = getProvince(municipality);
+
+    dispatch({type: "FETCH_UNITS", payload: {county, municipality, province}});
 };
 
 export const setVisits = (unit) => dispatch => {
-    switch (unit.unitType) {
-        case "Province":
-            dispatch({type: "FETCH_PROVINCES", payload: unit});
-            break;
-        case "County":
-            dispatch({type: "FETCH_COUNTIES", payload: unit});
-            break;
-        case "Municipality":
-            dispatch({type: "FETCH_MUNICIPALITIES", payload: unit});
-            break;
-        default:
-            return
+    const type = VISIT_ACTIONS[unit.unitType];
+    if (type) {
+        dispatch({type, payload: unit});
     }
 };
-
-
