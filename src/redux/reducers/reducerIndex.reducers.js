@@ -1,83 +1,36 @@
 import { combineReducers } from '@reduxjs/toolkit';
 
-const payloadExists = (state, payload) => {
-    return state.find((s) => s.name === payload.name);
+// Reducer that replaces its whole state with the payload of a single action type.
+const replaceOn = (actionType, initialState) => (state = initialState, action) =>
+    action.type === actionType ? action.payload : state;
+
+// Maps each visit action type to the list in the visits state it appends to.
+const VISIT_LISTS = {
+    FETCH_PROVINCES: "provinces",
+    FETCH_COUNTIES: "counties",
+    FETCH_MUNICIPALITIES: "municipalities"
 };
 
-const provinceReducer = (state = [], action) => {
-    switch (action.type) {
-        case "FETCH_PROVINCE_ARMS":
-            return action.payload;
-        default:
-            return state
-    }
-};
-const countyReducer = (state = [], action) => {
-       switch (action.type) {
-           case "FETCH_COUNTY_ARMS":
-               return action.payload;
-           default:
-               return state
-       }
-};
-const municipalityReducer = (state = [], action) => {
-    switch (action.type) {
-        case "FETCH_MUNICIPAL_ARMS":
-            return action.payload;
-        default:
-            return state
-    }
-};
-const coordinatesReducer = (state = {}, action) => {
-    switch (action.type) {
-        case "FETCH_COORDINATES":
-            return action.payload;
-        default:
-            return state
-    }
-};
-const unitsReducer = (state = {}, action) => {
-    switch (action.type) {
-        case "FETCH_UNITS":
-            return action.payload;
-        default:
-            return state
-    }
-};
-const visitsReducer = (state = {
+const initialVisits = {
     provinces: [],
     counties: [],
     municipalities: []
-}, action) => {
-    switch (action.type) {
-        case "FETCH_PROVINCES":
-            if (payloadExists(state.provinces, action.payload)){
-                return state
-            } else {
-                return {...state, provinces: [...state.provinces, action.payload]};
-            }
-        case "FETCH_COUNTIES":
-            if (payloadExists(state.counties, action.payload)){
-                return state
-            } else {
-                return {...state, counties: [...state.counties, action.payload]};
-            }
-        case "FETCH_MUNICIPALITIES":
-            if (payloadExists(state.municipalities, action.payload)){
-                return state
-            } else {
-                return {...state, municipalities: [...state.municipalities, action.payload]};
-            }
-        default:
-            return state
+};
+
+// Records a visited unit once per name.
+const visitsReducer = (state = initialVisits, action) => {
+    const list = VISIT_LISTS[action.type];
+    if (!list || state[list].some(unit => unit.name === action.payload.name)) {
+        return state;
     }
+    return {...state, [list]: [...state[list], action.payload]};
 };
 
 export default combineReducers({
-    provinces: provinceReducer,
-    counties: countyReducer,
-    municipalities: municipalityReducer,
-    coordinates: coordinatesReducer,
-    units: unitsReducer,
+    provinces: replaceOn("FETCH_PROVINCE_ARMS", []),
+    counties: replaceOn("FETCH_COUNTY_ARMS", []),
+    municipalities: replaceOn("FETCH_MUNICIPAL_ARMS", []),
+    coordinates: replaceOn("FETCH_COORDINATES", {}),
+    units: replaceOn("FETCH_UNITS", {}),
     visits: visitsReducer
 });
