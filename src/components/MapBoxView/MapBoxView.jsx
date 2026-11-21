@@ -2,25 +2,25 @@ import {useEffect} from 'react';
 import Map from 'react-map-gl/mapbox';
 import {useDispatch} from 'react-redux';
 
-import {getGeoData} from '../../redux/actions/index.actions';
-import {getArms} from '../../redux/actions/firstGets.actions';
+import {fetchArms} from '../../redux/armsSlice';
+import {fetchLocation} from '../../redux/locationSlice';
+import InfoPopup from './InfoPopup/InfoPopup';
+import VisitList from './VisitList/VisitList';
 
-import './MapBoxViewStyle.styles.css';
-import InfoPopup from './InfoPopup/InfoPopup.component';
-import VisitList from './VisitList/VisitList.component';
+import './MapBoxView.css';
 
 const START = {latitude: 59.3329927, longitude: 17.9811692};
 
-const MapBoxViewComponent = () => {
+const MapBoxView = () => {
     const dispatch = useDispatch();
 
     useEffect(() => {
-        dispatch(getArms());
-        dispatch(getGeoData(START.latitude, START.longitude));
+        dispatch(fetchArms());
+        dispatch(fetchLocation({lat: START.latitude, lon: START.longitude}));
     }, [dispatch]);
 
-    const setMapCoordinates = (evt) => {
-        dispatch(getGeoData(evt.lngLat.lat, evt.lngLat.lng));
+    const handleMapClick = ({lngLat}) => {
+        dispatch(fetchLocation({lat: lngLat.lat, lon: lngLat.lng}));
     };
 
     return (
@@ -30,7 +30,7 @@ const MapBoxViewComponent = () => {
                 mapboxAccessToken={import.meta.env.VITE_MAPBOX_ACCESS_TOKEN}
                 mapStyle="mapbox://styles/mapbox/streets-v11"
                 initialViewState={{...START, zoom: 11}}
-                onClick={setMapCoordinates}
+                onClick={handleMapClick}
                 style={{height: '100vh', width: '100%'}}
             >
                 <InfoPopup/>
@@ -39,4 +39,4 @@ const MapBoxViewComponent = () => {
     );
 };
 
-export default MapBoxViewComponent;
+export default MapBoxView;

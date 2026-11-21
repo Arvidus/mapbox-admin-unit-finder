@@ -1,19 +1,16 @@
 import {useSelector} from 'react-redux';
 
-import './VisitList.styles.css';
+import {UNIT_TYPES} from '../../../unitTypes';
 
-const SECTIONS = [
-    {title: 'Provinces', key: 'provinces'},
-    {title: 'Counties', key: 'counties'},
-    {title: 'Municipalities', key: 'municipalities'},
-];
+import './VisitList.css';
 
+// Coats of arms of every unit visited so far, grouped by unit type.
 const VisitList = () => {
     const visits = useSelector(state => state.visits);
 
     return (
         <div className="visitList">
-            {SECTIONS.map(({title, key}) => (
+            {UNIT_TYPES.map(({key, title}) => (
                 <div key={key}>
                     <h3>{title}</h3>
                     {visits[key].map(unit => (

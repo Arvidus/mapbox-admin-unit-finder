@@ -1,18 +1,9 @@
-import geoNames from "../../api/geoNames.api";
-import provinces from "../../provinces";
+import provinces from '../data/provinces.json';
 
-const GEONAMES_USERNAME = "arvidus";
-
-const MUNICIPALITY_SUFFIXES = ["Kommun", "kommun", "Municipality"];
+const MUNICIPALITY_SUFFIXES = ['Kommun', 'kommun', 'Municipality'];
 
 // Names where the "s" before the suffix belongs to the name itself (e.g. "Grums kommun").
-const KEEP_S_ENDINGS = ["äs", "ås", "Grums", "fors"];
-
-const VISIT_ACTIONS = {
-    Province: "FETCH_PROVINCES",
-    County: "FETCH_COUNTIES",
-    Municipality: "FETCH_MUNICIPALITIES"
-};
+const KEEP_S_ENDINGS = ['äs', 'ås', 'Grums', 'fors'];
 
 // "Hallands län" -> "Halland", "Grums kommun" -> "Grums", "Stockholm" -> "Stockholm"
 const stripUnitSuffix = (fullName, suffix) => {
@@ -26,7 +17,7 @@ const stripUnitSuffix = (fullName, suffix) => {
     return fullName;
 };
 
-const getMunicipality = (adminName2 = "") => {
+const getMunicipality = (adminName2 = '') => {
     const suffix = MUNICIPALITY_SUFFIXES.find(s => adminName2.includes(s));
     return suffix ? stripUnitSuffix(adminName2, suffix) : undefined;
 };
@@ -34,33 +25,10 @@ const getMunicipality = (adminName2 = "") => {
 const getProvince = (municipality) =>
     Object.entries(provinces).find(([, municipalities]) => municipalities.includes(municipality))?.[0];
 
-export const getGeoData = (latitude, longitude) => async dispatch => {
-    dispatch({type: "FETCH_COORDINATES", payload: {lat: latitude, lon: longitude}});
-
-    const {data} = await geoNames.get("countrySubdivisionJSON", {
-        params: {
-            lat: latitude,
-            lng: longitude,
-            username: GEONAMES_USERNAME,
-            level: 2
-        }
-    });
-
-    if (data.countryName !== "Sweden") {
-        alert("Please select coordinates within Swedish territory");
-        return;
-    }
-
-    const county = stripUnitSuffix(data.adminName1, "län");
-    const municipality = getMunicipality(data.adminName2);
+// Converts a GeoNames country-subdivision response into unit names: {county, municipality, province}.
+export const parseAdminUnits = ({adminName1, adminName2}) => {
+    const county = stripUnitSuffix(adminName1, 'län');
+    const municipality = getMunicipality(adminName2);
     const province = getProvince(municipality);
-
-    dispatch({type: "FETCH_UNITS", payload: {county, municipality, province}});
-};
-
-export const setVisits = (unit) => dispatch => {
-    const type = VISIT_ACTIONS[unit.unitType];
-    if (type) {
-        dispatch({type, payload: unit});
-    }
+    return {county, municipality, province};
 };
