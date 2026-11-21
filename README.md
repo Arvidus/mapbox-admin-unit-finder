@@ -4,7 +4,7 @@ A single-page application that reads coordinates and calculates in which Swedish
 
 -- **Pre-requisites** --
 
--   NodeJS
+-   Node.js 20.19 or newer
 
 -- **Install** --
 
@@ -12,7 +12,11 @@ A single-page application that reads coordinates and calculates in which Swedish
 
 -- **How to use** --
 
--   Run `npm start` in directory from command prompt or IDE terminal.
+-   Run `npm run dev` in directory from command prompt or IDE terminal, then open http://localhost:3000.
+
+-   For a production build, run `npm run build` (output in `dist/`), and `npm run preview` to serve it locally.
+
+-   The Mapbox access token is read from `VITE_MAPBOX_ACCESS_TOKEN` (set in `.env`; override it in `.env.local`).
 
 -	An interactive map will render. You are able to navigate the map by holding down the left mouse button and dragging the mouse.
 
@@ -22,6 +26,6 @@ A single-page application that reads coordinates and calculates in which Swedish
 
 -- **Developer's Notes** --
 
--	This application was developed using JavaScript-based front end framework ReactJS along with JavaScript library Redux. MapBox Graphical Layout was used to render the interactive map. Administrative units is calculated using Nominatim API by OpenStreetMaps. Links for images of administrative coat of arms is loaded from Wikipedia.com using MediaWiki API.
+-	This application was developed using React with Vite as build tool, along with Redux Toolkit. Mapbox GL JS (via react-map-gl) was used to render the interactive map. Administrative units is calculated using Nominatim API by OpenStreetMaps. Links for images of administrative coat of arms is loaded from Wikipedia.com using MediaWiki API.
 
 -	The application is a proof of concept for future projects, which involves GPS-based and augmented reality applications using mostly mobile phones.

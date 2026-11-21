@@ -1,20 +1,28 @@
-import React from 'react';
-import {connect, useSelector} from 'react-redux';
-import {Popup} from 'react-mapbox-gl';
+import {useSelector} from 'react-redux';
+import {Popup} from 'react-map-gl/mapbox';
 
-import UnitView from "./UnitView/UnitView.component";
+import UnitView from './UnitView/UnitView.component';
 
-import "./InfoPopup.styles.css";
+import './InfoPopup.styles.css';
 
-const InfoPopupComponent = props => {
-
+const InfoPopupComponent = () => {
     const coordinates = useSelector(state => state.coordinates);
 
+    if (coordinates.lat === undefined || coordinates.lon === undefined) {
+        return null;
+    }
+
     return (
-        <Popup className="infoPopup" coordinates={[coordinates.lon, coordinates.lat]}>
+        <Popup
+            className="infoPopup"
+            longitude={coordinates.lon}
+            latitude={coordinates.lat}
+            closeButton={false}
+            closeOnClick={false}
+        >
             <UnitView/>
         </Popup>
     );
 };
 
-export default connect(null)(InfoPopupComponent);
+export default InfoPopupComponent;

@@ -1,4 +1,4 @@
-import { combineReducers } from 'redux';
+import { combineReducers } from '@reduxjs/toolkit';
 
 const payloadExists = (state, payload) => {
     return state.find((s) => s.name === payload.name);
